@@ -156,7 +156,12 @@ else
   ]
 
   lib_sdl3 = dependency('sdl3', required: get_option('native_sdl3'))
-  lib_sdl2 = declare_dependency(include_directories: include_directories(meson.get_external_property('sdl2_include')))
+  sdl2_include = meson.get_external_property('sdl2_include', '')
+  if get_option('native_sdl2').allowed() and sdl2_include != ''
+    lib_sdl2 = declare_dependency(include_directories: include_directories(sdl2_include))
+  else
+    lib_sdl2 = dependency('sdl2', required: get_option('native_sdl2'))
+  endif
   lib_glfw = dependency('glfw3', required: get_option('native_glfw'))
   if lib_sdl3.found()
     compiler_args += ['-DDXVK_WSI_SDL3']
